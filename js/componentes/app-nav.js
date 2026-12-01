@@ -42,6 +42,7 @@ class AppNav extends HTMLElement {
     if (sesion !== null) {
       // Con sesión: enlaces privados + nombre + cerrar sesión
       menu.appendChild(this.crearEnlace("Gestión de exámenes", base + "pages/examenes.html"));
+      menu.appendChild(this.crearEnlace("Estudiantes", base + "pages/estudiantes.html"));
       menu.appendChild(this.crearEnlace("Usuarios", base + "pages/usuarios.html"));
 
       const usuario = document.createElement("span");

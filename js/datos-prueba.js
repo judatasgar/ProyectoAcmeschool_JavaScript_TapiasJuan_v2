@@ -147,3 +147,21 @@ export const usuariosPrueba = [
     "password": "admin2431"
   }
 ]
+
+
+export const estudiantesPrueba = [
+  {
+    "identificacion": "1001",
+    "nombre": "Laura Gómez Pérez",
+    "email": "laura.gomez@acme.edu",
+    "genero": "femenino",
+    "fechaNacimiento": "2005-03-14"
+  },
+  {
+    "identificacion": "1002",
+    "nombre": "Andrés Ruiz Torres",
+    "email": "andres.ruiz@acme.edu",
+    "genero": "masculino",
+    "fechaNacimiento": "2004-11-02"
+  }
+]

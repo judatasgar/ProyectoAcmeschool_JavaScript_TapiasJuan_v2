@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acme School – Estudiantes</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script type="module" src="../js/estudiantes.js"></script>
+</head>
+<body>
+  <app-nav base="../"></app-nav>
+  <main>
+    <!-- LISTA (tabla) -->
+    <section class="panel">
+      <div class="panel-encabezado">
+        <h1>Estudiantes</h1>
+        <button type="button" id="btn-nuevo-estudiante">+ Nuevo estudiante</button>
+      </div>
+      <div class="tabla-contenedor">
+        <table>
+          <caption class="solo-lector">Estudiantes registrados</caption>
+          <thead>
+            <tr>
+              <th scope="col">Identificación</th>
+              <th scope="col">Nombre completo</th>
+              <th scope="col">Email</th>
+              <th scope="col">Género</th>
+              <th scope="col">Fecha de nacimiento</th>
+              <th scope="col">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-estudiantes"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- FORMULARIO (crear / editar) -->
+    <section class="panel" id="seccion-form-estudiante" hidden>
+      <h2 id="titulo-form-estudiante">Nuevo estudiante</h2>
+      <form id="form-estudiante" class="form-rejilla" novalidate>
+        <div class="campo">
+          <label for="estudiante-identificacion">Identificación</label>
+          <input id="estudiante-identificacion" type="text" inputmode="numeric">
+        </div>
+        <div class="campo">
+          <label for="estudiante-nombre">Nombre completo</label>
+          <input id="estudiante-nombre" type="text" autocomplete="off">
+        </div>
+        <div class="campo">
+          <label for="estudiante-email">Email</label>
+          <input id="estudiante-email" type="email" autocomplete="off">
+        </div>
+        <div class="campo">
+          <label for="estudiante-genero">Género (opcional)</label>
+          <select id="estudiante-genero">
+            <option value="">Sin especificar</option>
+            <option value="femenino">Femenino</option>
+            <option value="masculino">Masculino</option>
+            <option value="otro">Otro</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="estudiante-nacimiento">Fecha de nacimiento</label>
+          <input id="estudiante-nacimiento" type="date">
+        </div>
+
+        <div id="estudiante-errores" class="mensaje-error campo-completo" role="alert" hidden></div>
+
+        <div class="acciones campo-completo">
+          <button type="button" id="btn-cancelar-estudiante" class="boton-secundario">Cancelar</button>
+          <button type="submit">Guardar</button>
+        </div>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

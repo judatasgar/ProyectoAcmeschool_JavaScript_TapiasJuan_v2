@@ -1,4 +1,4 @@
-import { examenesPrueba, usuariosPrueba } from "./datos-prueba.js";
+import { examenesPrueba, usuariosPrueba, estudiantesPrueba } from "./datos-prueba.js";
 
 export function leer(clave) {
   return JSON.parse(localStorage.getItem(clave)) || [];
@@ -14,6 +14,9 @@ function inicializarDatos() {
   }
   if (localStorage.getItem("usuarios") === null) {
     guardar("usuarios", usuariosPrueba);
+  }
+  if (localStorage.getItem("estudiantes") === null) {
+    guardar("estudiantes", estudiantesPrueba);
   }
 }
 

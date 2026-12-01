@@ -23,7 +23,6 @@ const seccion_estudiante = document.getElementById("seccion-estudiante");
 const titulo_examen_elegido = document.getElementById("titulo-examen-elegido");
 const formulario_estudiante = document.getElementById("form-estudiante");
 const input_identificacion = document.getElementById("input-identificacion");
-const input_nombre = document.getElementById("input-nombre");
 const mensaje_error = document.getElementById("mensaje-error");
 const boton_volver_estudiante = document.getElementById("btn-volver-estudiante");
 
@@ -111,25 +110,38 @@ function pintarListaExamenes() {
 formulario_estudiante.addEventListener("submit", function (evento) {
   evento.preventDefault();
   const identificacion = input_identificacion.value.trim();
-  const nombre = input_nombre.value.trim();
 
   // Cláusula de guarda: primero descartamos el error
-  if (identificacion === "" || nombre === "") {
-    mensaje_error.textContent = "Complete todos los campos de identificación y nombre";
-    mensaje_error.hidden = false;
+  if (identificacion === "") {
+    mostrarErrorEstudiante("Escriba su número de identificación");
+    return;
+  }
+
+  // Verificamos que exista como estudiante registrado.
+  // Se lee en este momento (no al cargar la página) por si se registró uno nuevo.
+  const estudiante = leer("estudiantes").find(function (e) {
+    return e.identificacion === identificacion;
+  });
+  if (estudiante === undefined) {
+    mostrarErrorEstudiante("No puede realizar el examen porque no está registrado como estudiante");
     return;
   }
 
   mensaje_error.textContent = "";
   mensaje_error.hidden = true;
 
-  // NUEVO: lo guardamos en la caja compartida (lo necesita el resultado al final)
+  // El nombre sale del registro, ya no lo escribe el estudiante
   estudiante_actual = {
-    identificacion: identificacion,
-    nombre: nombre
+    identificacion: estudiante.identificacion,
+    nombre: estudiante.nombre
   };
   iniciarExamen();
 });
+
+function mostrarErrorEstudiante(texto) {
+  mensaje_error.textContent = texto;
+  mensaje_error.hidden = false;
+}
 
 boton_volver_estudiante.addEventListener("click", function () {
   mostrarPantalla(seccion_lista);
