@@ -151,4 +151,9 @@ La primera vez se cargan automáticamente unos datos de prueba.
 
 ---
 
+# Funcionalidad añadida: Gestion y verificacion de estudiantes que acceden a examenes
+- se verifico por identificacion dentro de la institucion si la persona tiene acceso a los examenes
+- los administradores podran modificar y crear usuarios para los estudiantes de esta manera se añade una verificacion extra
+- Se modifica el web components de navegacion de barra para poder visualizar dependiendo el acceso, a las demas paginas
+
 **Autor:** Juan Tapias – Campuslands
