@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acme School – Exámenes</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/resolver.js"></script>
+</head>
+<body>
+  <app-nav base=""></app-nav>
+  <main>
+    <!-- PANTALLA 1: lista de exámenes -->
+    <section id="seccion-lista" class="panel">
+      <h1>Exámenes disponibles</h1>
+      <div id="lista-examenes" class="rejilla-tarjetas"></div>
+    </section>
+
+    <!-- PANTALLA 2: datos del estudiante -->
+    <section id="seccion-estudiante" class="panel panel-angosto" hidden>
+      <h2 id="titulo-examen-elegido"></h2>
+      <form id="form-estudiante" novalidate>
+        <label for="input-identificacion">Identificación</label>
+        <input id="input-identificacion" type="text" autocomplete="off">
+
+        <label for="input-nombre">Nombre</label>
+        <input id="input-nombre" type="text" autocomplete="name">
+
+        <!-- role="alert": el lector de pantalla lee el error en cuanto aparece -->
+        <p id="mensaje-error" class="mensaje-error" role="alert" hidden></p>
+
+        <button type="button" id="btn-volver-estudiante" class="boton-secundario">Volver</button>
+        <button type="submit">Comenzar</button>
+      </form>
+    </section>
+
+    <!-- PANTALLA 3: el examen -->
+    <section id="seccion-examen" class="panel" hidden>
+      <header class="examen-encabezado">
+        <div>
+          <h2 id="examen-titulo"></h2>
+          <p id="examen-info"></p>
+        </div>
+        <!-- Nuestro Web Component: el navegador lo entiende gracias a exam-timer.js -->
+        <exam-timer id="reloj"></exam-timer>
+
+        <!-- Barra de progreso: role="progressbar" + aria-value* la hacen accesible -->
+        <div class="progreso">
+          <p id="progreso-texto" class="progreso-texto"></p>
+          <div id="progreso-barra" class="progreso-barra" role="progressbar"
+               aria-label="Preguntas respondidas" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0">
+            <div id="progreso-relleno" class="progreso-relleno"></div>
+          </div>
+        </div>
+      </header>
+      <form id="form-examen">
+        <div id="contenedor-preguntas"></div>
+        <button type="submit">Terminar</button>
+      </form>
+    </section>
+
+    <!-- PANTALLA 4: el resultado -->
+    <section id="seccion-resultado" class="panel panel-angosto resultado" hidden>
+      <h2>Resultado</h2>
+      <p id="resultado-nota"></p>
+      <p id="resultado-estudiante"></p>
+      <p id="resultado-porcentaje"></p>
+      <p id="resultado-estado"></p>
+      <!-- Revisión: cada pregunta con ✅ / ❌ (la llena resolver.js) -->
+      <h3>Revisión de tus respuestas</h3>
+      <ol id="resultado-revision" class="revision"></ol>
+
+      <button type="button" id="btn-volver-lista">Volver a la lista</button>
+    </section>
+  </main>
+</body>
+</html>
